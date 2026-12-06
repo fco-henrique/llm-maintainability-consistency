@@ -1,0 +1,9 @@
+# Análises adicionais pós-auditoria
+
+Estas análises foram definidas após a coleta e são exploratórias. Não modificam os dados, o instrumento nem o fingerprint original. Requerem Python, NumPy e SciPy. Executar `python reanalisar.py definitivo_resultados_anonimizados.zip --out resultados_recalculados`. O script também aceita o ZIP original, que não deve ser publicado.
+
+São 4.000 reamostragens percentis, semente 20261206, com classes (n=20) como unidades, mantendo os dois modelos e os três atributos pareados. Os intervalos são aproximados, condicionados ao corpus; não incorporam o agrupamento por projeto. O alfa ordinal é recalculado com as frequências marginais de cada reamostragem; valores indefinidos são omitidos e contabilizados. As estimativas podem diferir ligeiramente dos intervalos do parecer por diferenças nas sequências de reamostragem. Os resultados dos dados originais e anonimizados foram comparados byte a byte nos quatro arquivos gerados e são iguais. A direção das diferenças não estabelece qual modelo está correto nem demonstra viés em relação a uma referência humana. O Spearman entre médias por classe descreve ordenação; não substitui concordância absoluta.
+
+## Sensibilidade e figuras
+
+A partir da raiz do pacote, execute `python reanalise_pos_auditoria/sensibilidade.py definitivo_resultados_anonimizados.zip experimentos/dataset/metadata.csv --out resultados_recalculados/pos_auditoria`. Usa a mesma dependência NumPy/SciPy/Matplotlib do script principal. Gera alfa nominal, ordinal e intervalar, bootstrap por projeto (cinco blocos), ICs exploratórios de Spearman por classe, Kendall tau-b, mapa assinado por classe, lista de ferramentas e figuras com vírgula decimal. Os ICs estruturais são bootstrap percentil e não os ICs aproximados de Fisher do parecer; diferenças numéricas são esperadas. Não há testes confirmatórios adicionais, nem nova coleta.

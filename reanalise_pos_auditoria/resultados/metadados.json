@@ -1,0 +1,18 @@
+{
+  "records": 200,
+  "seed": 20261206,
+  "bootstrap_replicas": 4000,
+  "bootstrap_unit": "classe; pareado, n\u00e3o estratificado",
+  "exploratory_post_collection": true,
+  "classes": 20,
+  "constant_groups": 93,
+  "cache_reads": {
+    "google": 100,
+    "openai": 93
+  },
+  "google_tool_counts": {
+    "60": 100
+  },
+  "collection_start": "2026-12-06T03:19:42.208792+00:00",
+  "collection_end": "2026-12-06T03:50:53.106627+00:00"
+}

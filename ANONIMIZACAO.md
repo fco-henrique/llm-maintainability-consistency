@@ -14,3 +14,7 @@ As notas, identificadores experimentais, estados, datas/horas, versões de CLI, 
 Verificações executadas: integridade SQLite, correspondência original SQLite/JSONL, revalidação dos 218 registros finais pelo parser original, planejamento, 15 testes, validação do dataset e recálculo independente das nove tabelas. Os hashes dos arquivos originais usados na análise anterior estão em `consolidacao_etapa7/resultados/audit_original.json`; `audit.json` registra os hashes da entrada anonimizada atual. Não confundir esses hashes com o fingerprint experimental.
 
 A remoção foi direcionada aos identificadores encontrados nos registros e não constitui certificação formal de anonimato. Datas e horários foram mantidos por sua utilidade metodológica; se o evento exigir anonimato mais estrito, revisar possíveis riscos de associação. Antes de publicar, revisar também os documentos, arquivos binários, metadados e eventual histórico Git. Não subir os arquivos originais ou conversas de apoio.
+
+## Revisão v1.2
+
+A versão local não inclui `.git`, PDFs de artigos de terceiros, parecer externo identificável ou conversas de apoio. Foram preservadas as entradas sanitizadas do instrumento e os dados. O PDF do artigo deve ser compilado no projeto anônimo separado; não copiar a versão nominal ao repositório. O acesso à versão efetivamente publicada e os riscos de identificação por nome do repositório ainda dependem de conferência externa.

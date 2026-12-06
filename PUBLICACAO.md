@@ -31,3 +31,7 @@ Acessar https://zenodo.org/ e criar depósito. Inserir título, descrição, met
 - [ ] Fingerprint e resultados podem ser reproduzidos a partir da cópia disponibilizada.
 - [ ] Nenhum identificador de autoria indevido ou credencial é exibido.
 - [ ] A declaração de disponibilidade contém URL real e termos efetivos de uso.
+
+## Atualização pós-auditoria (v1.2)
+
+Não reutilizar o diretório de desenvolvimento nem copiar `.git`. O ZIP revisado possui `consolidacao_etapa7/` e seus caminhos são os do README; não renomeá-lo para `consolidacao/` sem atualizar a documentação e regenerar hashes. Criar um novo repositório privado de nome neutro, não igual ao repositório pessoal, e publicar somente após revisão de direitos. Se preferir atualizar o repositório existente, confirmar que seu histórico, nome, metadados e a interface pública não revelam identidade; para revisão anônima estrita é mais seguro um novo repositório. O endereço informado anteriormente abre a interface, porém a listagem pública e o download não foram inspecionáveis automaticamente. Validar novo endereço em janela privada e baixar a cópia anônima, executar as instruções e conferir SHA256SUMS. Atualizar `secoes/09_disponibilidade_artefatos.tex` com o endereço verificado e remover a ressalva de atualização somente após publicação efetiva.

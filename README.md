@@ -1,6 +1,6 @@
 # Pacote de replicação — Consistência de LLMs na avaliação de manutenibilidade de código
 
-Versão 1.1 — licenciamento dos materiais próprios aprovado; preparada para revisão anônima, com revisão de direitos dos registros antes da publicação. O estudo empírico exploratório compara duas configurações modelo–CLI (GPT-6.2 Sol/Codex e Gemini 4 Carbon Low/Antigravity) na avaliação ordinal de modularidade, analisabilidade e modificabilidade. São 20 classes Python de cinco projetos, cinco repetições por configuração, 200 avaliações e 600 notas. O piloto separado contém três classes e 18 avaliações.
+Versão 1.2 — revisão pós-auditoria; licenciamento dos materiais próprios aprovado. Este ZIP é uma cópia local preparada para revisão privada antes da publicação. O estudo empírico exploratório compara duas configurações modelo–CLI (GPT-6.2 Sol/Codex e Gemini 4 Carbon Low/Antigravity) na avaliação ordinal de modularidade, analisabilidade e modificabilidade. São 20 classes Python de cinco projetos, cinco repetições por configuração, 200 avaliações e 600 notas. O piloto separado contém três classes e 18 avaliações.
 
 ## Estrutura
 
@@ -12,7 +12,9 @@ Versão 1.1 — licenciamento dos materiais próprios aprovado; preparada para r
 - `experimentos/results/real/definitive/`: 200 avaliações, tabelas, gráficos e banco de dados anonimizados.
 - `experimentos/results/real/isolation/`: 12 sondagens diagnósticas, incluindo falhas de configuração; separadas das avaliações.
 - `definitivo_resultados_anonimizados.zip`: cópia compactada do diretório definitivo, para entrada do script independente.
-- `consolidacao_etapa7/`: análise independente, relatório, nove tabelas, cinco figuras em PNG/PDF, dependências e auditorias.
+- `consolidacao_etapa7/`: análise independente original, relatório, nove tabelas, cinco figuras em PNG/PDF, dependências e auditorias.
+- `reanalise_pos_auditoria/`: novos scripts, ICs, direção, sensibilidade, lista de ferramentas e figuras revisadas.
+- `docs/adendo_busca_pos_auditoria.md`, `experimentos/docs/adendo_pos_auditoria.md`: histórico de decisões, critérios e desvios.
 - `PUBLICACAO.md`, `ANONIMIZACAO.md`, `LICENCAS.md`: orientações de disponibilização, anonimização e escopo das licenças.
 - `LICENSES/`: textos integrais MIT e CC BY 4.0.
 - `SHA256SUMS.txt`: hashes da versão preparada (não inclui o próprio manifesto).
@@ -36,11 +38,13 @@ python scripts/run_experiment.py --split pilot
 python scripts/run_experiment.py --split definitive
 cd ..
 python consolidacao_etapa7/reproduzir.py definitivo_resultados_anonimizados.zip experimentos/dataset/metadata.csv experimentos/dataset/manifest.json --out resultados_recalculados
+python reanalise_pos_auditoria/reanalisar.py definitivo_resultados_anonimizados.zip --out resultados_recalculados/pos_auditoria
+python reanalise_pos_auditoria/sensibilidade.py definitivo_resultados_anonimizados.zip experimentos/dataset/metadata.csv --out resultados_recalculados/pos_auditoria
 ```
 
 Não use `python -O` (a auditoria utiliza assert). Os comandos de planejamento não fazem chamadas externas; a instalação das dependências pode exigir internet. Não execute com `--execute` para reproduzir a análise. O recálculo não modifica os dados publicados. `resultados_recalculados/` contém as tabelas e gráficos independentes.
 
-Resultado esperado: 23 classes distintas, 15 testes aprovados, planejamento de 18/200 avaliações, fingerprint `1ad0ec43fbf594215914e547424164ab0c6881ef65febe1e8d446355a1492d63`. Auditoria definitiva: 200 registros válidos, 200 identificadores distintos de sessão, 12 respostas Markdown normalizadas, amplitude intramodelo máxima de 1 ponto. As nove tabelas CSV foram comparadas ao recálculo e coincidiram numericamente (tolerância de 1e-10).
+Resultado esperado: 23 classes distintas, 15 testes aprovados, planejamento de 18/200 avaliações, fingerprint `1ad0ec43fbf594215914e547424164ab0c6881ef65febe1e8d446355a1492d63`. Auditoria definitiva: 200 registros válidos, 200 identificadores distintos de sessão, 12 respostas Markdown normalizadas, amplitude intramodelo máxima de 1 ponto. As nove tabelas CSV da análise original devem coincidir numericamente (tolerância de 1e-10). As análises posteriores estão em `reanalise_pos_auditoria/resultados/`. Consulte os adendos; não interpretar ICs exploratórios como evidência de superioridade.
 
 ## Repetir a coleta (opcional)
 
