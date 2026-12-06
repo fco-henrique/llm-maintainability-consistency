@@ -1,0 +1,9 @@
+# Preserve exact input bytes used by SHA-256 on all platforms.
+experimentos/config/experiment.json -text
+experimentos/prompts/evaluation.txt -text
+experimentos/dataset/** -text
+experimentos/scripts/run_experiment.py -text
+*.sqlite3 binary
+*.zip binary
+*.pdf binary
+*.png binary

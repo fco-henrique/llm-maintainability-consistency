@@ -1,0 +1,3 @@
+# Apenas gráficos e caracterização opcional
+matplotlib
+radon

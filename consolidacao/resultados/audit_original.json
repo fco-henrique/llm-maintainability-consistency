@@ -1,0 +1,29 @@
+{
+  "records": 200,
+  "sessions": 200,
+  "fingerprint": "1ad0ec43fbf594215914e547424164ab0c6881ef65febe1e8d446355a1492d63",
+  "formats": {
+    "gemini-4-carbon-low": {
+      "plain": 88,
+      "markdown": 12
+    },
+    "gpt-6.2-sol": {
+      "plain": 100,
+      "markdown": 0
+    }
+  },
+  "cli_versions": {
+    "gemini-4-carbon-low": [
+      "1.5.23"
+    ],
+    "gpt-6.2-sol": [
+      "codex-cli 0.172.0"
+    ]
+  },
+  "inputs_sha256": {
+    "definitivo_resultados.zip": "3979efd8e62fb2e062388e58bd02c2b82b6985c4f2cc6edd0f2be3b2fcdd596b",
+    "metadata(1).csv": "3ef960b32ec532f0e4842a4870dcec49dab6c4ae193bd3331a58ffd3928523dc",
+    "manifest.json": "3df300b50a137ff4a2fccf03df0bc95ece517df6edf286ee3fa967fbc3990843"
+  },
+  "max_within_range": 1
+}

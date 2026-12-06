@@ -1,0 +1,20 @@
+# Etapa 3 — Construção do dataset
+
+## Objetivo e desenho
+Selecionar 20 classes Python de cinco projetos open source (quatro por projeto), mais três classes distintas para o piloto. O objeto é a estabilidade de notas de modularidade, analisabilidade e modificabilidade em avaliações repetidas, não a qualidade real do sistema. A amostra é exploratória e intencional quanto aos projetos, estratificada dentro de cada projeto.
+
+## Origem e critérios
+Foram utilizadas distribuições Python já instaladas no ambiente, pois a clonagem via GitHub falhou por indisponibilidade de DNS. As versões foram fixadas pelas metainformações das distribuições e os arquivos fonte examinados tiveram seu SHA-256 comparado ao RECORD instalado. Isso documenta a integridade local, não autentica a origem remota ou confirma o commit Git. Os links dos repositórios são referências de origem, não evidência de clonagem. As licenças distribuídas foram preservadas. A seleção de projetos foi por disponibilidade local, diversidade de domínio e quantidade de candidatos, não aleatória sobre todo o ecossistema.
+
+Inclusão: arquivo Python dentro do pacote principal; classe de nível superior com pelo menos um método diretamente definido; 30–80 linhas físicas inclusive, contadas da primeira linha do decorador (se houver) até o fim da classe; licença fornecida pela distribuição. Exclusão: testes, utilitários de teste identificados pelo caminho, código vendorizado, documentação, exemplos, cache, diretórios de lexers e styles (para reduzir risco de selecionar tabelas geradas), _winconsole.py (específico de plataforma), duplicatas por hash. Não foi realizada inspeção manual exaustiva para garantir ausência de qualquer código gerado. Classes abstratas e dependências externas podem permanecer; não se presume contexto externo. Não se adicionam imports, não se altera a lógica e não se executa o código extraído. O texto é decodificado conforme o encoding Python e salvo em UTF-8 com LF.
+
+## Seleção reproduzível
+A contagem de nós de ramificação AST é a soma de ocorrências de If, IfExp, For, AsyncFor, While, ExceptHandler, BoolOp, Match e comprehension, incluindo nós internos da classe. Cada nó vale um, independentemente do número de alternativas. Trata-se de um indicador estrutural próprio, NÃO da complexidade ciclomática de McCabe/Radon. Ordenar candidatos por contagem, caminho e linha inicial; dividir a lista de cada projeto em quatro grupos por índices floor(q*n/4); sortear uma classe de cada grupo com Random(20261205). Empates podem atravessar grupos. Sortear uma classe adicional dentre as restantes de Click, HTTPX e Jinja2 para o piloto. A ordem dos projetos é fixa no script. Não selecionar amostras a partir de resultados de LLMs.
+
+## Caracterização e rastreabilidade
+O CSV metadata registra IDs, divisão, quartil de posição, origem, versão, caminho, intervalo, tamanho físico, indicador estrutural e hashes. candidates.csv registra todas as classes elegíveis e a marcação de seleção. manifest.json registra ambiente, semente, versões e contagens. Os arquivos de licença ficam em dataset/licenses. O script validate_dataset verifica sintaxe via AST (não execução), hashes, ausência de duplicatas e balanceamento.
+
+Radon não estava disponível no ambiente. O script opcional characterize_radon.py permite complementar a caracterização posteriormente, sem modificar a amostra. Não foram produzidos resultados Radon nesta etapa. A presença de classes com dependências externas limita a avaliação a evidências locais. Os trechos não são módulos independentes executáveis. O desenho não permite generalização para todos os projetos Python. Não há rótulos de qualidade verdadeira; a diversidade estrutural não constitui estratos de manutenibilidade real.
+
+## Separação experimental
+D01–D20: experimento definitivo (200 chamadas planejadas para 2 modelos e 5 repetições). P01–P03: piloto (18 chamadas planejadas para 2 modelos e 3 repetições). Não misturar os resultados. Nenhuma chamada LLM foi feita na construção do dataset.

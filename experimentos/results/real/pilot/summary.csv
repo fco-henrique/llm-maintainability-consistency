@@ -1,0 +1,7 @@
+model,attribute,complete_codes,exact_agreement,range,mean_pair_distance,ordinal_alpha
+gemini-4-carbon-low,analisabilidade,3,1.0,0,0,1.0
+gemini-4-carbon-low,modificabilidade,3,1.0,0,0,1.0
+gemini-4-carbon-low,modularidade,3,1.0,0,0,1.0
+gpt-6.2-sol,analisabilidade,3,1.0,0,0,1.0
+gpt-6.2-sol,modificabilidade,3,1.0,0,0,1.0
+gpt-6.2-sol,modularidade,3,0.7777777777777778,0.3333333333333333,0.2222222222222222,0.6

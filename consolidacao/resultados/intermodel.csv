@@ -1,0 +1,4 @@
+attribute,pairs,equal,exact_agreement,mean_pair_distance,max_distance
+modularidade,500,323,0.646,0.354,1
+analisabilidade,500,435,0.87,0.13,1
+modificabilidade,500,271,0.542,0.46,2

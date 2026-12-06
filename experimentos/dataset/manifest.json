@@ -1,0 +1,67 @@
+{
+  "seed": 20261205,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "projects": [
+    {
+      "project": "click",
+      "distribution": "click",
+      "version": "8.1.8",
+      "repository": "https://github.com/pallets/click",
+      "eligible_classes": 15,
+      "verified_source_files": 14,
+      "license_files": [
+        "licenses/click/LICENSE.txt"
+      ]
+    },
+    {
+      "project": "httpx",
+      "distribution": "httpx",
+      "version": "0.28.1",
+      "repository": "https://github.com/encode/httpx",
+      "eligible_classes": 12,
+      "verified_source_files": 23,
+      "license_files": [
+        "licenses/httpx/LICENSE.md"
+      ]
+    },
+    {
+      "project": "packaging",
+      "distribution": "packaging",
+      "version": "25.0",
+      "repository": "https://github.com/pypa/packaging",
+      "eligible_classes": 6,
+      "verified_source_files": 16,
+      "license_files": [
+        "licenses/packaging/LICENSE.BSD",
+        "licenses/packaging/LICENSE",
+        "licenses/packaging/LICENSE.APACHE"
+      ]
+    },
+    {
+      "project": "jinja2",
+      "distribution": "Jinja2",
+      "version": "3.1.6",
+      "repository": "https://github.com/pallets/jinja",
+      "eligible_classes": 23,
+      "verified_source_files": 25,
+      "license_files": [
+        "licenses/jinja2/LICENSE.txt"
+      ]
+    },
+    {
+      "project": "pygments",
+      "distribution": "Pygments",
+      "version": "2.20.0",
+      "repository": "https://github.com/pygments/pygments",
+      "eligible_classes": 15,
+      "verified_source_files": 31,
+      "license_files": [
+        "licenses/pygments/LICENSE"
+      ]
+    }
+  ],
+  "counts": {
+    "pilot": 3,
+    "definitive": 20
+  }
+}
